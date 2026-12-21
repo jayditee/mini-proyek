@@ -1,0 +1,44 @@
+name: Monitor Monacolisa
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monacolisa-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Ambil data Monacolisa
+        env:
+          MONACOLISA_APIKEY: ${{ secrets.MONACOLISA_APIKEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: node monitor.js --once
+
+      - name: Commit dan push riwayat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- riwayat-monitoring.json; then
+            echo "Tidak ada perubahan riwayat."
+          else
+            git add riwayat-monitoring.json
+            git commit -m "Update riwayat monitoring"
+            git push
+          fi

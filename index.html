@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USSC | Pemantauan Depo Sampah UNESA</title>
+  <link rel="icon" type="image/png" href="/logo-ussc.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #fffdf7;
+      --bg-surface: #ffffff;
+      --ink-primary: #141923;
+      --ink-secondary: #475569;
+      --border-subtle: #e2e8f0;
+
+      /* Palet Warna Tematik */
+      --mint-bg: #ecfdf5;
+      --mint-border: #34d399;
+      --mint-accent: #059669;
+      --mint-ink: #064e3b;
+
+      --danger-bg: #fef2f2;
+      --danger-border: #f87171;
+      --danger-accent: #dc2626;
+      --danger-ink: #7f1d1d;
+
+      --cobalt-bg: #eff6ff;
+      --cobalt-border: #60a5fa;
+      --cobalt-accent: #2563eb;
+      --cobalt-ink: #1e3a8a;
+
+      --tangerine-bg: #fff7ed;
+      --tangerine-border: #fb923c;
+      --tangerine-accent: #ea580c;
+      --tangerine-ink: #7c2d12;
+
+      --violet-bg: #f5f3ff;
+      --violet-border: #a78bfa;
+      --violet-accent: #7c3aed;
+      --violet-ink: #4c1d95;
+
+      /* Skala Tipografi 3 Ukuran Body */
+      --text-lg: 1.375rem;
+      --text-base: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: var(--text-base);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .chromatic-ribbon {
+      height: 8px;
+      width: 100%;
+      background: linear-gradient(90deg, #059669 0%, #10b981 26%, #2563eb 54%, #7c3aed 78%, #f59e0b 100%);
+    }
+
+    /* Bilah Identitas USSC */
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ussc-logo-img {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-wordmark {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--mint-accent);
+      margin-top: 2px;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--ink-primary);
+      background-color: #fde047;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink-primary);
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .btn-refresh:hover {
+      background-color: #facc15;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink-primary);
+    }
+
+    .btn-refresh:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink-primary);
+    }
+
+    .btn-refresh:focus-visible {
+      outline: 3px solid var(--cobalt-accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* Header Halaman */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .page-header p {
+      margin-top: 6px;
+      font-size: var(--text-base);
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    /* Grid KPI Warna-Warni */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .kpi-card.is-mint {
+      background-color: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--mint-ink);
+    }
+
+    .kpi-card.is-danger {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-ink);
+    }
+
+    .kpi-card.is-cobalt {
+      background-color: var(--cobalt-bg);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt-ink);
+    }
+
+    .kpi-card.is-tangerine {
+      background-color: var(--tangerine-bg);
+      border-color: var(--tangerine-border);
+      color: var(--tangerine-ink);
+    }
+
+    .kpi-card.is-violet {
+      background-color: var(--violet-bg);
+      border-color: var(--violet-border);
+      color: var(--violet-ink);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .is-mint .kpi-icon { background-color: #d1fae5; color: var(--mint-accent); }
+    .is-danger .kpi-icon { background-color: #fee2e2; color: var(--danger-accent); }
+    .is-cobalt .kpi-icon { background-color: #dbeafe; color: var(--cobalt-accent); }
+    .is-tangerine .kpi-icon { background-color: #ffedd5; color: var(--tangerine-accent); }
+    .is-violet .kpi-icon { background-color: #ede9fe; color: var(--violet-accent); }
+
+    .kpi-value {
+      font-size: var(--text-lg);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: var(--text-sm);
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* Panel Grafik */
+    .chart-panel {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chart-header h2 {
+      font-size: var(--text-lg);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .chart-header span {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Bar Pembacaan Titik Aktif */
+    .chart-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 18px;
+      font-size: var(--text-sm);
+      color: var(--cobalt-ink);
+    }
+
+    .readout-volt {
+      font-weight: 800;
+      color: var(--cobalt-accent);
+    }
+
+    .chart-stage {
+      width: 100%;
+      min-height: 230px;
+      position: relative;
+    }
+
+    .chart-stage svg {
+      width: 100%;
+      height: 230px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-empty {
+      padding: 48px 16px;
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    /* Tabel Riwayat */
+    .table-panel {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .table-head {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .table-head h2 {
+      font-size: var(--text-lg);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .table-head span {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--text-base);
+    }
+
+    th {
+      padding: 14px 24px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background-color: #f8fafc;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 2px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #fffbeb;
+    }
+
+    .status-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background-color: var(--mint-accent); }
+    .dot.err { background-color: var(--danger-accent); }
+
+    .volt-cell {
+      font-weight: 700;
+      color: var(--cobalt-accent);
+    }
+
+    .volt-cell.is-dead {
+      color: var(--danger-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-refresh,
+      .kpi-card {
+        transition: none;
+      }
+      .btn-refresh:hover,
+      .kpi-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chromatic-ribbon" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <img
+          src="/logo-ussc.png"
+          alt="Logo UNESA Smart Sustainability Campus"
+          class="ussc-logo-img"
+        />
+        <div class="brand-text">
+          <span class="brand-wordmark">USSC</span>
+          <span class="brand-sub">UNESA Smart Sustainability Campus</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-refresh" id="btn-refresh" aria-label="Muat ulang data pemantauan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+          <path d="M16 16h5v5" />
+        </svg>
+        <span>Muat ulang data</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Pemantauan Depo Sampah</h1>
+      <p>Sistem proteksi telemetri lapis kedua dengan pencatatan riwayat setiap 15 menit untuk mendeteksi kestabilan tegangan rata-rata 3 fasa dan indikasi daya mati.</p>
+    </div>
+
+    <section class="kpi-grid" aria-live="polite">
+      <article class="kpi-card is-mint" id="card-status">
+        <div class="kpi-top">
+          <span class="kpi-label">Kondisi jaringan &amp; daya</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div class="kpi-value" id="status-text">Menunggu data</div>
+          <div class="kpi-sub" id="waktu-cek">Dicek pukul -</div>
+        </div>
+      </article>
+
+      <article class="kpi-card is-cobalt" id="card-tegangan">
+        <div class="kpi-top">
+          <span class="kpi-label">Tegangan rerata 3 fasa</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div class="kpi-value" id="tegangan">- V</div>
+          <div class="kpi-sub" id="tegangan-sub">Meter ID: -</div>
+        </div>
+      </article>
+
+      <article class="kpi-card is-tangerine">
+        <div class="kpi-top">
+          <span class="kpi-label">Pembaruan terakhir sensor</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div class="kpi-value" id="update-terakhir">-</div>
+          <div class="kpi-sub" id="waktu-sensor-sub">Data sensor: -</div>
+        </div>
+      </article>
+
+      <article class="kpi-card is-violet">
+        <div class="kpi-top">
+          <span class="kpi-label">Rata-rata tegangan sesi ini</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div class="kpi-value" id="rata-tegangan">- V</div>
+          <div class="kpi-sub" id="jumlah-sampel">Berdasarkan 0 catatan</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="chart-panel">
+      <div class="chart-header">
+        <h2>Grafik kestabilan tegangan</h2>
+        <span id="rentang-volt">Rentang tegangan: -</span>
+      </div>
+
+      <div class="chart-readout">
+        <span id="readout-time">Arahkan kursor ke titik grafik untuk melihat detail bacaan</span>
+        <span class="readout-volt" id="readout-volt">Tegangan rerata: - V</span>
+      </div>
+
+      <div class="chart-stage" id="chart-stage">
+        <p class="chart-empty">Grafik akan muncul otomatis setelah pemeriksaan berjalan.</p>
+      </div>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-head">
+        <h2>Riwayat pengecekan rutin (tiap 15 menit)</h2>
+        <span>Tersimpan otomatis hingga 24 catatan terbaru</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu cek</th>
+              <th>Status sistem</th>
+              <th>Data masuk sensor</th>
+              <th>Tegangan (rerata 3 fasa)</th>
+            </tr>
+          </thead>
+          <tbody id="riwayat-body">
+            <tr>
+              <td colspan="4">Menunggu data pemeriksaan...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function buatPathKurvaHalus(points) {
+      if (points.length === 0) return '';
+      if (points.length === 1) return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i];
+        const p1 = points[i + 1];
+        const cx = (p0.x + p1.x) / 2;
+        d += ` C ${cx.toFixed(1)} ${p0.y.toFixed(1)}, ${cx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function formatLabelTegangan(val) {
+      const num = Number(val) || 0;
+      return num <= 0 ? '0.00 V (Mati)' : `${num.toFixed(2)} V`;
+    }
+
+    function hitungSelisihLive(sensorTimestamp, fallbackText) {
+      if (!sensorTimestamp || sensorTimestamp <= 0) {
+        return fallbackText || '-';
+      }
+      const menit = Math.max(0, Math.floor((Date.now() - sensorTimestamp) / 60000));
+      return menit === 0 ? 'Baru saja' : `${menit} menit lalu`;
+    }
+
+    function formatKolomSensor(item) {
+      if (item.waktuSensor && item.waktuSensor !== '-') {
+        return `${item.waktuSensor} WIB`;
+      }
+      return item.updateTerakhir || '-';
+    }
+
+    function updateReadout(item) {
+      if (!item) return;
+      const infoSensor = (item.waktuSensor && item.waktuSensor !== '-')
+        ? `Data sensor ${item.waktuSensor} WIB`
+        : item.updateTerakhir;
+      document.getElementById('readout-time').textContent = `Cek pukul ${item.waktu} (${item.statusApi} • ${infoSensor})`;
+      document.getElementById('readout-volt').textContent = `Tegangan rerata: ${formatLabelTegangan(item.tegangan)}`;
+    }
+
+    function renderGrafik(riwayat) {
+      const stage = document.getElementById('chart-stage');
+      const rentangEl = document.getElementById('rentang-volt');
+
+      if (!riwayat || riwayat.length === 0) {
+        stage.innerHTML = '<p class="chart-empty">Grafik akan muncul otomatis setelah pemeriksaan berjalan.</p>';
+        rentangEl.textContent = 'Rentang tegangan: -';
+        return;
+      }
+
+      const dataUrut = [...riwayat].reverse();
+      updateReadout(dataUrut[dataUrut.length - 1]);
+
+      const nilaiValid = dataUrut.map(item => Number(item.tegangan)).filter(v => !Number.isNaN(v) && v > 0);
+      const rawMin = nilaiValid.length > 0 ? Math.min(...nilaiValid) : 220;
+      const rawMax = nilaiValid.length > 0 ? Math.max(...nilaiValid) : 230;
+      const paddingRange = Math.max((rawMax - rawMin) * 0.25, 0.8);
+      const minVal = rawMin - paddingRange;
+      const maxVal = rawMax + paddingRange;
+
+      rentangEl.textContent = nilaiValid.length > 0
+        ? `Rentang terukur: ${rawMin.toFixed(2)} V hingga ${rawMax.toFixed(2)} V`
+        : 'Tegangan tidak terdeteksi (0 V)';
+
+      const width = 980;
+      const height = 230;
+      const padLeft = 58;
+      const padRight = 24;
+      const padTop = 20;
+      const padBottom = 34;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      let gridHtml = '';
+      const gridSteps = 3;
+      for (let i = 0; i <= gridSteps; i++) {
+        const ratio = i / gridSteps;
+        const y = padTop + ratio * plotH;
+        const voltLabel = maxVal - ratio * (maxVal - minVal);
+        gridHtml += `
+          <line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="${padLeft - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="13" font-weight="600">${voltLabel.toFixed(1)}V</text>
+        `;
+      }
+
+      let xAxisHtml = '';
+      const stepLabel = Math.max(1, Math.ceil(dataUrut.length / 6));
+      dataUrut.forEach((item, idx) => {
+        const x = dataUrut.length === 1
+          ? padLeft + plotW / 2
+          : padLeft + (idx / (dataUrut.length - 1)) * plotW;
+
+        if (idx % stepLabel === 0 || idx === dataUrut.length - 1) {
+          const labelJam = (item.waktuSensor && item.waktuSensor !== '-') ? item.waktuSensor.slice(0, 5) : item.waktu.slice(0, 5);
+          xAxisHtml += `
+            <text x="${x.toFixed(1)}" y="${height - 8}" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">${labelJam}</text>
+          `;
+        }
+      });
+
+      const pts = dataUrut.map((item, idx) => {
+        const val = Number(item.tegangan) || 0;
+        const x = dataUrut.length === 1
+          ? padLeft + plotW / 2
+          : padLeft + (idx / (dataUrut.length - 1)) * plotW;
+        const clampedVal = val <= 0 ? minVal : Math.min(Math.max(val, minVal), maxVal);
+        const y = padTop + plotH - ((clampedVal - minVal) / (maxVal - minVal)) * plotH;
+        return { x, y, val, idx, item };
+      });
+
+      const pathD = buatPathKurvaHalus(pts);
+      const areaD = pts.length > 1
+        ? `${pathD} L ${pts[pts.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`
+        : '';
+
+      const dotsHtml = pts.map(p => {
+        const isLast = p.idx === pts.length - 1;
+        const fillDot = (p.item.isAman && p.val > 0) ? '#2563eb' : '#dc2626';
+        return `
+          <circle
+            cx="${p.x.toFixed(1)}"
+            cy="${p.y.toFixed(1)}"
+            r="${isLast ? 6.5 : 4.5}"
+            fill="${fillDot}"
+            stroke="#ffffff"
+            stroke-width="2.2"
+          />
+        `;
+      }).join('');
+
+      let hoverZonesHtml = '';
+      const colWidth = dataUrut.length > 1 ? plotW / (dataUrut.length - 1) : plotW;
+      dataUrut.forEach((item, idx) => {
+        const xCenter = dataUrut.length === 1
+          ? padLeft + plotW / 2
+          : padLeft + (idx / (dataUrut.length - 1)) * plotW;
+        const rectX = Math.max(padLeft, xCenter - colWidth / 2);
+        hoverZonesHtml += `
+          <rect
+            x="${rectX.toFixed(1)}"
+            y="${padTop}"
+            width="${colWidth.toFixed(1)}"
+            height="${plotH}"
+            fill="transparent"
+            data-hover-idx="${idx}"
+            style="cursor:crosshair;"
+          />
+        `;
+      });
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Grafik kestabilan tegangan rata-rata 3 fasa USSC">
+          <defs>
+            <linearGradient id="voltAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2563eb" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${xAxisHtml}
+          <line id="hover-guide" x1="0" y1="${padTop}" x2="0" y2="${padTop + plotH}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3" opacity="0" />
+          ${areaD ? `<path d="${areaD}" fill="url(#voltAreaGrad)" />` : ''}
+          <path d="${pathD}" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          ${dotsHtml}
+          ${hoverZonesHtml}
+        </svg>
+      `;
+
+      const guide = stage.querySelector('#hover-guide');
+      stage.querySelectorAll('[data-hover-idx]').forEach(zone => {
+        zone.addEventListener('mouseenter', () => {
+          const idx = Number(zone.getAttribute('data-hover-idx'));
+          const xPos = dataUrut.length === 1
+            ? padLeft + plotW / 2
+            : padLeft + (idx / (dataUrut.length - 1)) * plotW;
+          guide.setAttribute('x1', xPos.toFixed(1));
+          guide.setAttribute('x2', xPos.toFixed(1));
+          guide.setAttribute('opacity', '1');
+          updateReadout(dataUrut[idx]);
+        });
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        guide.setAttribute('opacity', '0');
+        updateReadout(dataUrut[dataUrut.length - 1]);
+      });
+    }
+
+    async function muatData() {
+      try {
+        const res = await fetch('./riwayat-monitoring.json', { cache: 'no-store' });
+        const data = await res.json();
+
+        const voltSekarang = Number(data.tegangan) || 0;
+        const isDayaAman = data.isAman && voltSekarang > 0;
+
+        const cardStatus = document.getElementById('card-status');
+        cardStatus.className = 'kpi-card ' + (isDayaAman ? 'is-mint' : 'is-danger');
+
+        const cardTegangan = document.getElementById('card-tegangan');
+        cardTegangan.className = 'kpi-card ' + (voltSekarang > 0 ? 'is-cobalt' : 'is-danger');
+
+        document.getElementById('status-text').textContent = data.statusApi;
+        document.getElementById('waktu-cek').textContent = 'Dicek pukul ' + data.waktuCek;
+        document.getElementById('tegangan').textContent = formatLabelTegangan(voltSekarang);
+        document.getElementById('tegangan-sub').textContent = voltSekarang > 0
+          ? 'Meter ID: ' + (data.meterId || '-')
+          : 'Aliran listrik terputus / tidak terbaca';
+
+        document.getElementById('update-terakhir').textContent = hitungSelisihLive(data.sensorTimestamp, data.updateTerakhir);
+        document.getElementById('waktu-sensor-sub').textContent = (data.waktuSensor && data.waktuSensor !== '-')
+          ? `Masuk pukul ${data.waktuSensor} WIB`
+          : 'Menunggu jadwal kirim sensor';
+
+        const riwayat = Array.isArray(data.riwayat) ? data.riwayat : [];
+        if (riwayat.length > 0) {
+          const sampelAktif = riwayat.filter(item => (Number(item.tegangan) || 0) > 0);
+          if (sampelAktif.length > 0) {
+            const totalVolt = sampelAktif.reduce((acc, cur) => acc + Number(cur.tegangan), 0);
+            const rata = totalVolt / sampelAktif.length;
+            document.getElementById('rata-tegangan').textContent = rata.toFixed(2) + ' V';
+            document.getElementById('jumlah-sampel').textContent = `Dari ${sampelAktif.length} pembacaan aktif`;
+          } else {
+            document.getElementById('rata-tegangan').textContent = '0.00 V';
+            document.getElementById('jumlah-sampel').textContent = 'Belum ada pembacaan aktif';
+          }
+
+          document.getElementById('riwayat-body').innerHTML = riwayat.map(item => {
+            const vItem = Number(item.tegangan) || 0;
+            const okItem = item.isAman && vItem > 0;
+            return `
+              <tr>
+                <td>${item.waktu}</td>
+                <td>
+                  <span class="status-cell">
+                    <span class="dot ${okItem ? 'ok' : 'err'}" aria-hidden="true"></span>
+                    <span>${item.statusApi}</span>
+                  </span>
+                </td>
+                <td>${formatKolomSensor(item)}</td>
+                <td class="volt-cell ${vItem <= 0 ? 'is-dead' : ''}">${formatLabelTegangan(vItem)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        renderGrafik(riwayat);
+      } catch (err) {
+        console.error('Gagal memuat data dashboard:', err);
+      }
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', muatData);
+
+    muatData();
+    setInterval(muatData, 5000);
+  </script>
+</body>
+</html>
+
