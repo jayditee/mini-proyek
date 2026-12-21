@@ -159,20 +159,29 @@ function updateDashboard(statusApi, isAman, updateTerakhir, teganganRerata, mete
 
 async function kirimTelegram(pesan) {
   const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHAT_ID, text: pesan, parse_mode: 'Markdown' })
-    });
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: pesan })
+  });
+  const detail = await response.text();
 
-    if (!response.ok) {
-      const detail = await response.text();
-      throw new Error(`Telegram API ${response.status}: ${detail}`);
-    }
-  } catch (error) {
-    console.error('Gagal kirim notifikasi Telegram:', error.message);
+  if (!response.ok) {
+    throw new Error(`Telegram API ${response.status}: ${detail}`);
   }
+
+  let payload;
+  try {
+    payload = JSON.parse(detail);
+  } catch {
+    throw new Error(`Telegram API mengirim respons tidak valid: ${detail}`);
+  }
+
+  if (!payload.ok) {
+    throw new Error(`Telegram API menolak pesan: ${detail}`);
+  }
+
+  console.log('Pesan Telegram berhasil dikirim.');
 }
 
 async function cekDataDashboard() {
@@ -314,6 +323,9 @@ async function jalankanSekali() {
     throw new Error('Secret MONACOLISA_APIKEY, TELEGRAM_BOT_TOKEN, dan CHAT_ID wajib tersedia.');
   }
 
+  await kirimTelegram(
+    '🖥️ Pengecekan sistem pemantauan aktif.\nSkrip Node.js sedang mengambil data telemetri Monacolisa.'
+  );
   await cekDataDashboard();
 }
 
