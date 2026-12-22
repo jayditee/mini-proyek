@@ -1,11 +1,19 @@
 {
   "statusApi": "Status API aman",
   "isAman": true,
-  "updateTerakhir": "4 menit lalu",
-  "tegangan": 231.44,
+  "updateTerakhir": "9 menit lalu",
+  "tegangan": 234.32,
   "meterId": "spm32-rs232-63",
-  "waktuCek": "21.54.44",
+  "waktuCek": "03.44.48",
   "riwayat": [
+    {
+      "waktu": "03.44.48",
+      "statusApi": "Status API aman",
+      "isAman": true,
+      "updateTerakhir": "9 menit lalu",
+      "tegangan": 234.32,
+      "meterId": "spm32-rs232-63"
+    },
     {
       "waktu": "21.54.44",
       "statusApi": "Status API aman",
