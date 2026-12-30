@@ -1,11 +1,19 @@
 {
   "statusApi": "Status API aman",
   "isAman": true,
-  "updateTerakhir": "6 menit lalu",
-  "tegangan": 229.28,
+  "updateTerakhir": "10 menit lalu",
+  "tegangan": 232.42,
   "meterId": "spm32-rs232-63",
-  "waktuCek": "09.56.37",
+  "waktuCek": "17.30.57",
   "riwayat": [
+    {
+      "waktu": "17.30.57",
+      "statusApi": "Status API aman",
+      "isAman": true,
+      "updateTerakhir": "10 menit lalu",
+      "tegangan": 232.42,
+      "meterId": "spm32-rs232-63"
+    },
     {
       "waktu": "09.56.37",
       "statusApi": "Status API aman",
@@ -188,14 +196,6 @@
       "isAman": true,
       "updateTerakhir": "9 menit lalu",
       "tegangan": 229.43,
-      "meterId": "spm32-rs232-63"
-    },
-    {
-      "waktu": "07.55.25",
-      "statusApi": "Status API aman",
-      "isAman": true,
-      "updateTerakhir": "5 menit lalu",
-      "tegangan": 233.71,
       "meterId": "spm32-rs232-63"
     }
   ]
